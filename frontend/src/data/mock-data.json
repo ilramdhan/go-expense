@@ -1,0 +1,200 @@
+{
+  "stats": [
+    {
+      "label": "Total Balance",
+      "value": 12450.00,
+      "change": 2.4,
+      "changeType": "increase",
+      "period": "vs last month",
+      "icon": "account_balance",
+      "trend": "up"
+    },
+    {
+      "label": "Income (Month)",
+      "value": 4200.00,
+      "change": 12,
+      "changeType": "increase",
+      "period": "vs last month",
+      "icon": "arrow_downward",
+      "trend": "up"
+    },
+    {
+      "label": "Expense (Month)",
+      "value": 2100.00,
+      "change": 5,
+      "changeType": "decrease",
+      "period": "vs last",
+      "icon": "arrow_upward",
+      "trend": "down"
+    }
+  ],
+  "spendingTrend": [
+    {
+      "date": "Sep 01",
+      "amount": 200
+    },
+    {
+      "date": "Sep 05",
+      "amount": 150
+    },
+    {
+      "date": "Sep 10",
+      "amount": 400
+    },
+    {
+      "date": "Sep 15",
+      "amount": 300
+    },
+    {
+      "date": "Sep 20",
+      "amount": 100
+    },
+    {
+      "date": "Sep 25",
+      "amount": 2420
+    }
+  ],
+  "expensesBreakdown": [
+    {
+      "name": "Housing",
+      "amount": 840,
+      "percentage": 40,
+      "color": "bg-primary"
+    },
+    {
+      "name": "Food",
+      "amount": 630,
+      "percentage": 30,
+      "color": "bg-emerald-500"
+    },
+    {
+      "name": "Travel",
+      "amount": 420,
+      "percentage": 20,
+      "color": "bg-rose-500"
+    },
+    {
+      "name": "Others",
+      "amount": 210,
+      "percentage": 10,
+      "color": "bg-amber-400"
+    }
+  ],
+  "recentTransactions": [
+    {
+      "id": "1",
+      "description": "Whole Foods Market",
+      "category": "Groceries",
+      "date": "Sep 24, 2023",
+      "amount": -120.50,
+      "type": "expense",
+      "icon": "shopping_cart",
+      "iconBg": "bg-rose-100",
+      "iconColor": "text-rose-600"
+    },
+    {
+      "id": "2",
+      "description": "Freelance Payment",
+      "category": "Income",
+      "date": "Sep 23, 2023",
+      "amount": 1500.00,
+      "type": "income",
+      "icon": "payments",
+      "iconBg": "bg-emerald-100",
+      "iconColor": "text-emerald-600"
+    },
+    {
+      "id": "3",
+      "description": "Spotify Premium",
+      "category": "Entertainment",
+      "date": "Sep 21, 2023",
+      "amount": -15.99,
+      "type": "expense",
+      "icon": "subscriptions",
+      "iconBg": "bg-zinc-100",
+      "iconColor": "text-zinc-600"
+    },
+    {
+      "id": "4",
+      "description": "Shell Station",
+      "category": "Transport",
+      "date": "Sep 20, 2023",
+      "amount": -45.00,
+      "type": "expense",
+      "icon": "local_gas_station",
+      "iconBg": "bg-rose-100",
+      "iconColor": "text-rose-600"
+    },
+    {
+      "id": "5",
+      "description": "H&M Store",
+      "category": "Shopping",
+      "date": "Sep 18, 2023",
+      "amount": -89.90,
+      "type": "expense",
+      "icon": "shopping_bag",
+      "iconBg": "bg-rose-100",
+      "iconColor": "text-rose-600"
+    },
+    {
+      "id": "6",
+      "description": "Electric Bill",
+      "category": "Utilities",
+      "date": "Sep 15, 2023",
+      "amount": -112.45,
+      "type": "expense",
+      "icon": "bolt",
+      "iconBg": "bg-zinc-100",
+      "iconColor": "text-zinc-600"
+    },
+    {
+      "id": "7",
+      "description": "Starbucks",
+      "category": "Food & Dining",
+      "date": "Sep 14, 2023",
+      "amount": -12.50,
+      "type": "expense",
+      "icon": "coffee",
+      "iconBg": "bg-amber-100",
+      "iconColor": "text-amber-600"
+    },
+    {
+      "id": "8",
+      "description": "Uber Ride",
+      "category": "Transport",
+      "date": "Sep 12, 2023",
+      "amount": -24.50,
+      "type": "expense",
+      "icon": "directions_car",
+      "iconBg": "bg-rose-100",
+      "iconColor": "text-rose-600"
+    },
+    {
+      "id": "9",
+      "description": "Client Payment",
+      "category": "Income",
+      "date": "Sep 10, 2023",
+      "amount": 800.00,
+      "type": "income",
+      "icon": "payments",
+      "iconBg": "bg-emerald-100",
+      "iconColor": "text-emerald-600"
+    },
+    {
+      "id": "10",
+      "description": "Netflix Subscription",
+      "category": "Entertainment",
+      "date": "Sep 08, 2023",
+      "amount": -14.99,
+      "type": "expense",
+      "icon": "movie",
+      "iconBg": "bg-zinc-100",
+      "iconColor": "text-zinc-600"
+    }
+  ],
+  "user": {
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "avatar": "https://lh3.googleusercontent.com/..."
+  }
+}
