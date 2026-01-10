@@ -8,7 +8,6 @@ import {
     logout as apiLogout,
     getAccessToken,
     clearAccessToken,
-    initializeCategories
 } from '@/lib/api';
 
 interface AuthContextType {
@@ -41,13 +40,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(userData);
             // Set session cookie for middleware
             document.cookie = 'has_session=true; path=/; max-age=604800'; // 7 days
-
-            // Initialize categories for new users
-            try {
-                await initializeCategories();
-            } catch {
-                // Ignore - categories might already exist
-            }
         } catch (error) {
             console.error('Failed to fetch user:', error);
             clearAccessToken();

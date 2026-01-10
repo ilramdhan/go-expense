@@ -2,7 +2,7 @@
 
 import { Header } from "@/components/shared/Header";
 import { Sidebar } from "@/components/shared/Sidebar";
-import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -53,10 +53,9 @@ export default function DashboardLayout({
     children: React.ReactNode;
 }) {
     return (
-        <AuthProvider>
-            <ToastProvider>
-                <DashboardContent>{children}</DashboardContent>
-            </ToastProvider>
-        </AuthProvider>
+        <ToastProvider>
+            <DashboardContent>{children}</DashboardContent>
+        </ToastProvider>
     );
 }
+

@@ -13,7 +13,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -25,11 +25,16 @@ services:
     container_name: expense-tracker-auth
     ports:
       - "8080:8080"
+    env_file:
+      - ./services/auth/.env
     environment:
       SERVER_PORT: 8080
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/db_auth?sslmode=disable
       JWT_SECRET_KEY: your-super-secret-key-change-in-production-minimum-32-characters
       FRONTEND_URL: http://localhost:3000
+      # OAuth settings will be picked up from env_file (.env)
+      # GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URL
+      # GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITHUB_REDIRECT_URL
     depends_on:
       postgres:
         condition: service_healthy

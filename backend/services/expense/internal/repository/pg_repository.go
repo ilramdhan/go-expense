@@ -53,7 +53,13 @@ func (r *PostgresWalletRepository) Create(ctx context.Context, wallet *domain.Wa
 
 func (r *PostgresWalletRepository) FindByID(ctx context.Context, id, userID uuid.UUID) (*domain.Wallet, error) {
 	query := `
-		SELECT id, user_id, name, currency, balance, card_number, expiry, provider, icon, wallet_type, is_active, created_at, updated_at
+		SELECT id, user_id, name, currency, balance, 
+		       COALESCE(card_number, '') as card_number, 
+		       COALESCE(expiry, '') as expiry, 
+		       COALESCE(provider, '') as provider, 
+		       COALESCE(icon, '') as icon, 
+		       COALESCE(wallet_type, 'light') as wallet_type, 
+		       is_active, created_at, updated_at
 		FROM wallets WHERE id = $1 AND user_id = $2 AND is_active = true
 	`
 	wallet := &domain.Wallet{}
@@ -70,7 +76,13 @@ func (r *PostgresWalletRepository) FindByID(ctx context.Context, id, userID uuid
 
 func (r *PostgresWalletRepository) FindByUserID(ctx context.Context, userID uuid.UUID) ([]*domain.Wallet, error) {
 	query := `
-		SELECT id, user_id, name, currency, balance, card_number, expiry, provider, icon, wallet_type, is_active, created_at, updated_at
+		SELECT id, user_id, name, currency, balance, 
+		       COALESCE(card_number, '') as card_number, 
+		       COALESCE(expiry, '') as expiry, 
+		       COALESCE(provider, '') as provider, 
+		       COALESCE(icon, '') as icon, 
+		       COALESCE(wallet_type, 'light') as wallet_type, 
+		       is_active, created_at, updated_at
 		FROM wallets WHERE user_id = $1 AND is_active = true ORDER BY created_at DESC
 	`
 	rows, err := r.db.Query(ctx, query, userID)

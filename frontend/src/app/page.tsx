@@ -4,13 +4,13 @@ import { LandingFooter } from "@/components/landing/footer";
 import { LandingButton } from "@/components/landing/button";
 import { LandingCard } from "@/components/landing/card";
 import { HeroTitle, HeroDescription, CardTitle } from "@/components/landing/typography";
+import { AuthNavButtons } from "@/components/landing/auth-nav-buttons";
 
 export default function LandingPage() {
     return (
         <div className="relative flex min-h-screen flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 overflow-x-hidden selection:bg-zinc-200 dark:selection:bg-zinc-800 font-display">
             <LandingNavbar>
-                <LandingButton href="/login" variant="ghost">Sign In</LandingButton>
-                <LandingButton href="/register" variant="primary">Get Started</LandingButton>
+                <AuthNavButtons />
             </LandingNavbar>
 
             <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8">

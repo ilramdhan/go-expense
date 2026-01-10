@@ -23,6 +23,7 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
     const [categories, setCategories] = useState<Category[]>([]);
     const [wallets, setWallets] = useState<Wallet[]>([]);
     const [loading, setLoading] = useState(false);
+    const [loadingData, setLoadingData] = useState(false);
     const { showToast } = useToast();
 
     useEffect(() => {
@@ -30,28 +31,43 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
             setType(transaction.type);
             setDescription(transaction.description || "");
             setAmount(transaction.amount.toString());
-            setCategoryId(transaction.category_id || "");
             setWalletId(transaction.wallet_id || "");
             setDate(transaction.transaction_date.split("T")[0]);
 
-            Promise.all([
+            // Load categories and wallets independently so one failure doesn't block the other
+            setLoadingData(true);
+            Promise.allSettled([
                 getCategories(transaction.type),
                 getWallets(),
-            ]).then(([cats, walls]) => {
-                setCategories(cats);
-                setWallets(walls);
-            }).catch(console.error);
+            ]).then(([catsResult, wallsResult]) => {
+                if (catsResult.status === 'fulfilled') {
+                    setCategories(catsResult.value);
+                    setCategoryId(transaction.category_id || (catsResult.value.length > 0 ? catsResult.value[0].id : ""));
+                } else {
+                    console.error('Failed to load categories:', catsResult.reason);
+                }
+                if (wallsResult.status === 'fulfilled') {
+                    setWallets(wallsResult.value);
+                } else {
+                    console.error('Failed to load wallets:', wallsResult.reason);
+                }
+            }).finally(() => {
+                setLoadingData(false);
+            });
         }
     }, [isOpen, transaction]);
 
     const handleTypeChange = async (newType: "EXPENSE" | "INCOME") => {
         setType(newType);
+        setLoadingData(true);
         try {
             const cats = await getCategories(newType);
             setCategories(cats);
             if (cats.length > 0) setCategoryId(cats[0].id);
         } catch (e) {
             console.error(e);
+        } finally {
+            setLoadingData(false);
         }
     };
 
@@ -178,10 +194,17 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                         id="edit-category"
                                         value={categoryId}
                                         onChange={(e) => setCategoryId(e.target.value)}
+                                        disabled={loadingData}
                                     >
-                                        {categories.map((c) => (
-                                            <option key={c.id} value={c.id}>{c.name}</option>
-                                        ))}
+                                        {loadingData ? (
+                                            <option value="">Loading categories...</option>
+                                        ) : categories.length === 0 ? (
+                                            <option value="">No categories available</option>
+                                        ) : (
+                                            categories.map((c) => (
+                                                <option key={c.id} value={c.id}>{c.name}</option>
+                                            ))
+                                        )}
                                     </Select>
                                 </div>
                                 <div className="space-y-2">

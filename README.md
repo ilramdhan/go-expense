@@ -6,11 +6,11 @@ A full-stack expense tracking application built with a microservices architectur
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         Frontend                                 │
-│                     Next.js 16 (Port 3000)                      │
-│    ┌─────────┐ ┌──────────────┐ ┌────────┐ ┌──────────────┐   │
-│    │Dashboard│ │ Transactions │ │ Budget │ │ Wallets/Cards│   │
-│    └─────────┘ └──────────────┘ └────────┘ └──────────────┘   │
+│                             Frontend                            │
+│                       Next.js 16 (Port 3000)                    │
+│    ┌─────────┐ ┌──────────────┐ ┌────────┐ ┌──────────────┐     │
+│    │Dashboard│ │ Transactions │ │ Budget │ │ Wallets/Cards│     │
+│    └─────────┘ └──────────────┘ └────────┘ └──────────────┘     │
 └────────────────────────────┬────────────────────────────────────┘
                              │ HTTP/REST
          ┌───────────────────┼───────────────────┐
@@ -26,12 +26,12 @@ A full-stack expense tracking application built with a microservices architectur
 │   • JWT Tokens      │             │   • Dashboard Stats  │
 │   • Password Change │             │                      │
 └──────────┬──────────┘             └──────────┬───────────┘
-           │                                    │
-           ▼                                    ▼
-    ┌──────────────┐                  ┌──────────────┐
-    │   db_auth    │                  │  db_expense  │
-    │  PostgreSQL  │                  │  PostgreSQL  │
-    └──────────────┘                  └──────────────┘
+           │                                   │
+           ▼                                   ▼
+    ┌──────────────┐                    ┌──────────────┐
+    │   db_auth    │                    │  db_expense  │
+    │  PostgreSQL  │                    │  PostgreSQL  │
+    └──────────────┘                    └──────────────┘
 ```
 
 ## 📁 Project Structure
@@ -142,6 +142,45 @@ cd frontend
 npm install
 npm run dev
 # Application available at http://localhost:3000
+```
+
+### 7. Seed Sample Data (Optional)
+
+The app provides a data seeder to populate your account with sample data (categories, wallets, budgets, and transactions).
+
+> **Note:** The seeder is idempotent - running it multiple times will first clean up existing data, then insert fresh sample data. This is useful for resetting to a known state.
+
+**Step 1: Register a new user** via the frontend at http://localhost:3000/register
+
+**Step 2: Get your user ID** from the database:
+```bash
+docker exec -it expense-tracker-db psql -U postgres -d db_auth -c "SELECT id, email FROM users;"
+```
+
+**Step 3: Run the seeder** with your user ID:
+```bash
+cd backend/services/expense
+go run cmd/seeder/main.go --user-id=<YOUR_USER_UUID>
+```
+
+**What gets seeded:**
+| Data | Count | Description |
+|------|-------|-------------|
+| Expense Categories | 10 | Food, Transport, Shopping, Entertainment, etc. |
+| Income Categories | 5 | Salary, Freelance, Investments, etc. |
+| Wallets | 3 | Cash ($5k), Bank Account ($15k), Credit Card ($2.5k) |
+| Budgets | 5 | Monthly limits for expense categories |
+| Transactions | 20 | Mix of income/expense over last 30 days |
+
+**Verify seeded data:**
+```bash
+# Check categories
+docker exec -it expense-tracker-db psql -U postgres -d db_expense \
+  -c "SELECT name, type FROM categories WHERE user_id='<YOUR_USER_UUID>';"
+
+# Check wallets
+docker exec -it expense-tracker-db psql -U postgres -d db_expense \
+  -c "SELECT name, balance FROM wallets WHERE user_id='<YOUR_USER_UUID>';"
 ```
 
 ## 🌟 Features
