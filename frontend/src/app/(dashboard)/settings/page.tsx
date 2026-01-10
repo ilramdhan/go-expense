@@ -13,10 +13,14 @@ export default function SettingsPage() {
     const [activeTab, setActiveTab] = useState<Tab>("profile");
 
     return (
-        <div className="flex flex-col gap-8 max-w-4xl mx-auto">
+        <div className="flex flex-col gap-6">
             <div>
-                <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Settings</h1>
-                <p className="text-zinc-500 dark:text-zinc-400 mt-1">Manage your profile, preferences, and security settings.</p>
+                <h1 className="text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+                    Settings
+                </h1>
+                <p className="text-zinc-500 dark:text-zinc-400 mt-1">
+                    Manage your profile, preferences, and security settings.
+                </p>
             </div>
 
             <div className="border-b border-zinc-200 dark:border-zinc-800">

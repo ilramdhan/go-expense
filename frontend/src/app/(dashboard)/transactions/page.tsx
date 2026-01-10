@@ -58,20 +58,23 @@ export default function TransactionsPage() {
 
     return (
         <>
-            <div className="flex flex-col gap-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+            {/* Page Heading & Actions */}
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
                         Transactions
                     </h1>
-                    <button
-                        onClick={() => setIsAddModalOpen(true)}
-                        className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-medium text-sm transition-all shadow-sm active:scale-95"
-                    >
-                        <span className="material-symbols-outlined text-[20px]">add</span>
-                        Add New
-                    </button>
+                    <p className="text-zinc-500 dark:text-zinc-400 mt-1">
+                        All list of your transactions.
+                    </p>
                 </div>
-                <TransactionFilters onFilterChange={handleFilterChange} />
+                <button
+                    onClick={() => setIsAddModalOpen(true)}
+                    className="flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-all shadow-sm active:scale-95"
+                >
+                    <span className="material-symbols-outlined text-[20px]">add</span>
+                    Add Transaction
+                </button>
             </div>
 
             {loading ? (

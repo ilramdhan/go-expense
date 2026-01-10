@@ -119,7 +119,11 @@ export function PreferencesSection() {
                     <div className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-1.5">
-                                <Label>Display Currency</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Display Currency
+                                    </span>
+                                </Label>
                                 <Select value={currency} onChange={(e) => setCurrency(e.target.value)}>
                                     <option value="USD">USD - US Dollar ($)</option>
                                     <option value="EUR">EUR - Euro (€)</option>
@@ -131,7 +135,11 @@ export function PreferencesSection() {
                                 <p className="text-xs text-zinc-500 dark:text-zinc-400">This will be used for all financial reports.</p>
                             </div>
                             <div className="space-y-1.5">
-                                <Label>Date Format</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Date Format
+                                    </span>
+                                </Label>
                                 <Select value={dateFormat} onChange={(e) => setDateFormat(e.target.value)}>
                                     <option value="MM/DD/YYYY">MM/DD/YYYY</option>
                                     <option value="DD/MM/YYYY">DD/MM/YYYY</option>

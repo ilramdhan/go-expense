@@ -83,7 +83,11 @@ export function CreateBudgetModal({ isOpen, onClose }: CreateBudgetModalProps) {
                         </div>
                         <div className="px-6 py-5 space-y-4">
                             <div className="space-y-2">
-                                <Label>Category</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Category
+                                    </span>
+                                </Label>
                                 <Select
                                     value={categoryId}
                                     onChange={(e) => setCategoryId(e.target.value)}
@@ -95,7 +99,11 @@ export function CreateBudgetModal({ isOpen, onClose }: CreateBudgetModalProps) {
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label>Budget Amount</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Budget Amount
+                                    </span>
+                                </Label>
                                 <div className="relative">
                                     <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                         <span className="text-zinc-500 sm:text-sm">$</span>
@@ -110,7 +118,11 @@ export function CreateBudgetModal({ isOpen, onClose }: CreateBudgetModalProps) {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <Label>Period</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Period
+                                    </span>
+                                </Label>
                                 <Select
                                     value={period}
                                     onChange={(e) => setPeriod(e.target.value as "MONTHLY" | "WEEKLY")}
@@ -120,7 +132,11 @@ export function CreateBudgetModal({ isOpen, onClose }: CreateBudgetModalProps) {
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label>Color</Label>
+                                <Label>
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Color
+                                    </span>
+                                </Label>
                                 <div className="flex gap-2">
                                     {colors.map((c) => (
                                         <button

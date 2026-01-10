@@ -23,17 +23,12 @@ export default function CareersPage() {
                                     <span className="material-symbols-outlined mr-1 text-[16px] text-primary">rocket_launch</span>
                                     We are hiring
                                 </div>
-                                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.1]">
+                                <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-zinc-900 dark:text-white">
                                     Join the mission to clarify finance.
                                 </h1>
                                 <p className="text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed">
                                     We are building the operating system for personal finance. Join a team of obsessive builders crafting the next generation of clarity tools.
                                 </p>
-                                <div className="flex gap-4 pt-2">
-                                    <Link href="#open-positions" className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 rounded-lg px-6 py-3 text-sm font-bold transition-colors shadow-lg shadow-zinc-900/10">
-                                        View Open Roles
-                                    </Link>
-                                </div>
                             </div>
                             <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
                         </LandingCard>

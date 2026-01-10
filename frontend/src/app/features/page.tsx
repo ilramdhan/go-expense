@@ -12,11 +12,11 @@ export default function FeaturesPage() {
                 <LandingButton href="/register" variant="primary">Get Started</LandingButton>
             </LandingNavbar>
 
-            <main className="flex-1 py-12 px-6 lg:px-8">
+            <main className="flex-1 py-16 px-6 lg:px-8">
                 <div className="mx-auto max-w-7xl">
                     <div className="mb-12 text-center max-w-2xl mx-auto">
-                        <h1 className="text-4xl font-display font-bold tracking-tight text-zinc-950 dark:text-white mb-4">
-                            Powerful features.<br />Simplified for you.
+                        <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-zinc-900 dark:text-white mb-6">
+                            Powerful features for you.
                         </h1>
                         <p className="text-lg text-zinc-500 dark:text-zinc-400">
                             Everything you need to take control of your financial life, wrapped in a beautiful, intuitive interface.
@@ -97,7 +97,7 @@ export default function FeaturesPage() {
                         </LandingCard>
 
                         {/* Subscriptions */}
-                        <LandingCard className="col-span-1 md:col-span-1 lg:col-span-1 p-6">
+                        {/* <LandingCard className="col-span-1 md:col-span-1 lg:col-span-1 p-6">
                             <div className="flex items-start justify-between mb-4">
                                 <div className="size-10 rounded-full bg-rose-50 dark:bg-rose-900/20 flex items-center justify-center">
                                     <span className="material-symbols-outlined text-rose-500">calendar_month</span>
@@ -106,7 +106,7 @@ export default function FeaturesPage() {
                             </div>
                             <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">Subscriptions</h3>
                             <p className="text-xs text-zinc-500 dark:text-zinc-400">Track recurring bills and cancel unwanted subs instantly.</p>
-                        </LandingCard>
+                        </LandingCard> */}
 
                         {/* Export Data */}
                         <LandingCard className="col-span-1 md:col-span-1 lg:col-span-1 p-6">
@@ -117,41 +117,6 @@ export default function FeaturesPage() {
                             </div>
                             <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-1">Export Data</h3>
                             <p className="text-xs text-zinc-500 dark:text-zinc-400">Download your financial reports in PDF, CSV, or Excel formats.</p>
-                        </LandingCard>
-
-                        {/* Multi-Currency Support */}
-                        <LandingCard className="col-span-1 md:col-span-2 lg:col-span-2 p-8 flex items-center justify-between">
-                            <div className="max-w-xs z-10">
-                                <div className="size-10 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center mb-4">
-                                    <span className="material-symbols-outlined text-teal-500">currency_exchange</span>
-                                </div>
-                                <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Multi-Currency Support</h3>
-                                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                                    Traveling? We handle exchange rates automatically. View your total net worth in your base currency.
-                                </p>
-                            </div>
-                            <div className="hidden sm:flex flex-col gap-2 -mr-4 rotate-[-6deg] opacity-80">
-                                <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-mono text-sm shadow-sm flex justify-between w-32">
-                                    <span>USD</span> <span>$1.00</span>
-                                </div>
-                                <div className="px-4 py-2 bg-white dark:bg-zinc-900 rounded-lg border border-teal-200 dark:border-teal-900 text-teal-600 dark:text-teal-400 font-mono text-sm shadow-md flex justify-between w-32 scale-110 z-10">
-                                    <span>EUR</span> <span>€0.92</span>
-                                </div>
-                                <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-mono text-sm shadow-sm flex justify-between w-32">
-                                    <span>JPY</span> <span>¥156</span>
-                                </div>
-                            </div>
-                        </LandingCard>
-
-                        {/* Bank-Grade Security */}
-                        <LandingCard className="col-span-1 md:col-span-1 lg:col-span-1 p-8">
-                            <div className="size-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4">
-                                <span className="material-symbols-outlined text-zinc-600 dark:text-zinc-300">lock</span>
-                            </div>
-                            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Bank-Grade Security</h3>
-                            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                                256-bit encryption and strict privacy policies ensure your data is safe.
-                            </p>
                         </LandingCard>
 
                         {/* Receipt Scanning */}
@@ -169,15 +134,63 @@ export default function FeaturesPage() {
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3cveiE1hze1YIXM1PViBJdY7ebGpCzzMvuQYfpSJoz-ycSUr4bAbkwNSsMKIGQ7UcfXNU882kVdpxtzD_hfalcGVC-ZmChE1ZBz0m27vV8UGdAT_anrAGFZxh4ssTqqcvkZJQtEuD9xeS-wH4XloM1HJESSt-0tdBwXUNAoW0TOueRe6E3hQiJcriVgZLk-MCVBquLg87SJg0v0VcEEZXX_5mH8GcC-s9rGRQOfc1E1RxZtaotgwL0dJ_aHtA6BG-VDJLTiEWK3g"
                             />
                         </LandingCard>
+
+                        {/* Multi-Currency Support */}
+                        <LandingCard className="col-span-1 md:col-span-3 p-8">
+                            <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-8 items-start">
+                                {/* LEFT */}
+                                <div className="max-w-md">
+                                    <div className="size-10 rounded-full bg-teal-50 dark:bg-teal-900/20 flex items-center justify-center mb-4">
+                                        <span className="material-symbols-outlined text-teal-500">
+                                            currency_exchange
+                                        </span>
+                                    </div>
+                                    <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">
+                                        Multi-Currency Support
+                                    </h3>
+                                    <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                                        Traveling? We handle exchange rates automatically. View your total net worth in your base currency.
+                                    </p>
+                                </div>
+
+                                {/* RIGHT (tilted cards) */}
+                                <div className="hidden sm:flex flex-col gap-2 relative pr-8 pt-4">
+                                    <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-mono text-sm shadow-sm flex justify-between w-32 rotate-[-6deg] translate-x-2">
+                                        <span>USD</span><span>$1.00</span>
+                                    </div>
+
+                                    <div className="px-4 py-2 bg-white dark:bg-zinc-900 rounded-lg border border-teal-200 dark:border-teal-900 text-teal-600 dark:text-teal-400 font-mono text-sm shadow-md flex justify-between w-32 rotate-[-6deg] scale-110 z-10">
+                                        <span>EUR</span><span>€0.92</span>
+                                    </div>
+
+                                    <div className="px-4 py-2 bg-zinc-50 dark:bg-zinc-800 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-mono text-sm shadow-sm flex justify-between w-32 rotate-[-6deg] -translate-x-2">
+                                        <span>JPY</span><span>¥156</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </LandingCard>
+
+
+                        {/* Bank-Grade Security */}
+                        <LandingCard className="col-span-1 md:col-span-1 lg:col-span-1 p-8">
+                            <div className="size-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4">
+                                <span className="material-symbols-outlined text-zinc-600 dark:text-zinc-300">lock</span>
+                            </div>
+                            <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2">Bank-Grade Security</h3>
+                            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                                256-bit encryption and strict privacy policies ensure your data is safe.
+                            </p>
+                        </LandingCard>
                     </div>
 
-                    <div className="mt-12 rounded-3xl bg-primary text-white p-8 md:p-12 text-center overflow-hidden relative">
+                    <div className="mt-12 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-white border-zinc-800 p-8 md:p-12 text-center overflow-hidden relative">
                         <div className="relative z-10 max-w-2xl mx-auto">
                             <h2 className="text-3xl font-bold mb-4">Start your journey to financial freedom</h2>
                             <p className="text-primary-100 mb-8 text-lg">Join thousands of users who are mastering their money with Tracker.</p>
-                            <Link href="/register" className="inline-block bg-white text-primary hover:bg-zinc-50 px-8 py-3 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            <LandingButton href="/register" variant="primary" size="lg">
                                 Get Started for Free
-                            </Link>
+                                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                            </LandingButton>
                         </div>
                         <div className="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
                         <div className="absolute bottom-0 right-0 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>

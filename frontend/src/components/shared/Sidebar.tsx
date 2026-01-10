@@ -40,14 +40,14 @@ export function Sidebar() {
                 {/* Logo Area */}
                 <div className="h-16 flex items-center px-6 border-b border-zinc-100 dark:border-zinc-800">
                     <Link href="/dashboard" className="flex items-center gap-3">
-                        <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-white">
-                            <span className="material-symbols-outlined text-[20px]">
-                                account_balance_wallet
+                        <div className="flex items-center gap-2">
+                            <div className="flex size-8 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
+                                <span className="material-symbols-outlined text-xl">pie_chart</span>
+                            </div>
+                            <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
+                                Tracker
                             </span>
                         </div>
-                        <span className="font-bold text-lg tracking-tight text-zinc-900 dark:text-zinc-50">
-                            MonoSpend
-                        </span>
                     </Link>
                 </div>
                 {/* Navigation */}

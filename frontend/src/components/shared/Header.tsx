@@ -73,12 +73,12 @@ export function Header() {
                             </span>
                         )}
                     </button>
-                    <button className="relative p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
+                    {/* <button className="relative p-2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-colors">
                         <span className="material-symbols-outlined text-[20px]">
                             notifications
                         </span>
                         <span className="absolute top-2 right-2 size-2 bg-rose-500 rounded-full border-2 border-zinc-50 dark:border-zinc-900"></span>
-                    </button>
+                    </button> */}
 
                     {/* User Menu */}
                     <div className="relative">

@@ -173,11 +173,9 @@ export default function PricingPage() {
                         {/* Student Discount */}
                         <LandingCard className="bg-primary text-white border-primary/50 p-8 col-span-1 flex flex-col justify-center text-center">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-                            <h3 className="text-xl font-bold mb-2 relative z-10">Student?</h3>
-                            <p className="text-primary-100 text-sm mb-4 relative z-10">Get 50% off the Pro plan with a valid student email.</p>
-                            <button className="bg-white text-primary hover:bg-zinc-50 rounded-lg py-2 px-4 text-sm font-bold shadow-sm relative z-10">
-                                Apply Discount
-                            </button>
+                            <h3 className="text-xl font-bold mb-2 relative z-10 text-zinc-900 dark:text-white">Student?</h3>
+                            <p className="text-zinc-900 dark:text-white text-sm mb-4 relative z-10">Get 50% off the Pro plan with a valid student email.</p>
+                            <LandingButton href="/pricing" variant="primary">Apply Discount</LandingButton>
                         </LandingCard>
                     </div>
 

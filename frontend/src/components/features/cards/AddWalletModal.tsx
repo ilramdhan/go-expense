@@ -78,7 +78,11 @@ export function AddWalletModal({ isOpen, onClose }: AddWalletModalProps) {
                         </div>
                         <div className="px-6 py-5 space-y-4">
                             <div className="space-y-2">
-                                <Label htmlFor="wallet-name">Wallet Name</Label>
+                                <Label htmlFor="wallet-name">
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Wallet Name
+                                    </span>
+                                </Label>
                                 <Input
                                     type="text"
                                     id="wallet-name"
@@ -88,7 +92,11 @@ export function AddWalletModal({ isOpen, onClose }: AddWalletModalProps) {
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="wallet-type">Wallet Type</Label>
+                                <Label htmlFor="wallet-type">
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Wallet Type
+                                    </span>
+                                </Label>
                                 <Select
                                     id="wallet-type"
                                     value={walletType}
@@ -100,7 +108,11 @@ export function AddWalletModal({ isOpen, onClose }: AddWalletModalProps) {
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="currency">Currency</Label>
+                                <Label htmlFor="currency">
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Currency
+                                    </span>
+                                </Label>
                                 <Select
                                     id="currency"
                                     value={currency}
@@ -112,7 +124,11 @@ export function AddWalletModal({ isOpen, onClose }: AddWalletModalProps) {
                                 </Select>
                             </div>
                             <div className="space-y-2">
-                                <Label htmlFor="balance">Initial Balance</Label>
+                                <Label htmlFor="balance">
+                                    <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                        Initial Balance
+                                    </span>
+                                </Label>
                                 <div className="relative">
                                     <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                         <span className="text-zinc-500 sm:text-sm">$</span>

@@ -141,7 +141,9 @@ export function AddTransactionModal({
                             <div className="space-y-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="description">
-                                        Description
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Description
+                                        </span>
                                     </Label>
                                     <Input
                                         id="description"
@@ -152,7 +154,11 @@ export function AddTransactionModal({
                                 </div>
                                 <div className="flex gap-4">
                                     <div className="flex-1 space-y-2">
-                                        <Label htmlFor="amount">Amount</Label>
+                                        <Label htmlFor="amount">
+                                            <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                Amount
+                                            </span>
+                                        </Label>
                                         <Input
                                             id="amount"
                                             placeholder="0.00"
@@ -164,7 +170,11 @@ export function AddTransactionModal({
                                         />
                                     </div>
                                     <div className="flex-1 space-y-2">
-                                        <Label htmlFor="wallet">Wallet</Label>
+                                        <Label htmlFor="wallet">
+                                            <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                Wallet
+                                            </span>
+                                        </Label>
                                         <Select
                                             id="wallet"
                                             value={walletId}
@@ -180,7 +190,11 @@ export function AddTransactionModal({
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="category">Category</Label>
+                                    <Label htmlFor="category">
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Category
+                                        </span>
+                                    </Label>
                                     <Select
                                         id="category"
                                         value={categoryId}
@@ -198,7 +212,11 @@ export function AddTransactionModal({
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="date">Date</Label>
+                                    <Label htmlFor="date">
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Date
+                                        </span>
+                                    </Label>
                                     <Input
                                         type="date"
                                         id="date"

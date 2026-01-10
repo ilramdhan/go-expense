@@ -34,8 +34,8 @@ export default function LandingPage() {
                                         Start Tracking Free
                                         <span className="material-symbols-outlined text-sm">arrow_forward</span>
                                     </LandingButton>
-                                    <LandingButton variant="secondary" size="lg">
-                                        View Demo
+                                    <LandingButton href="/features" variant="secondary" size="lg">
+                                        Features
                                     </LandingButton>
                                 </div>
                             </div>

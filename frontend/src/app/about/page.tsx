@@ -17,23 +17,22 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
                         {/* 1. Mission */}
-                        <LandingCard className="col-span-1 md:col-span-2 lg:col-span-2 min-h-[360px] flex flex-col justify-center p-8 md:p-12">
-                            <div className="relative z-10 flex flex-col items-start gap-6">
+
+                        <LandingCard className="col-span-1 md:col-span-2 shadow-sm min-h-[400px] flex flex-col justify-center p-8 md:p-12">
+                            <div className="absolute inset-0 pattern-dots opacity-50 mask-image-gradient"></div>
+                            <div className="relative z-10 flex flex-col items-start gap-6 max-w-xl">
                                 <div className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                                     <span className="material-symbols-outlined mr-1 text-[16px] text-primary">flag</span>
                                     Our Mission
                                 </div>
-                                <h1 className="text-3xl md:text-5xl font-display font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.1]">
+                                <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-zinc-900 dark:text-white">
                                     Empowering clarity in a complex financial world.
                                 </h1>
-                                <p className="text-lg text-zinc-500 dark:text-zinc-400 max-w-lg leading-relaxed">
+                                <p className="text-lg text-zinc-500 dark:text-zinc-400 leading-relaxed">
                                     We believe personal finance shouldn&apos;t be a chore. We&apos;re building the operating system for your money—private, fast, and beautifully simple.
                                 </p>
                             </div>
-                            <div className="absolute right-0 top-0 h-full w-full md:w-2/3 opacity-20 pointer-events-none mix-blend-multiply dark:mix-blend-overlay">
-                                <div className="absolute inset-0 bg-gradient-to-l from-transparent via-white to-white dark:via-zinc-900 dark:to-zinc-900 z-10"></div>
-                                <div className="h-full w-full bg-cover bg-center" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcPPpZTytga02-IcuC6vmeOoKiFUMCRjFgV04x_-pRoB3yeUJtkONLTu3hN-8JlgUT6KoZUs_0V2Fz-QTLFEnrxM9aD5ub4B8eHH5g4Nts05FEOBQnL7WMQ2qtHkYuFNdfqXwvXfiIQ3JVQOHSAB5PM3MtJTrbXNjRicAmlfpxTNSuvB_xjKY_h13wWFkrnkL2fmhXzbG5oIw9UbZOEm7ha69i4M2ZK2nS-_ugs3zm3fSpLNScaEspMhUGaAMRmr_kwzlcJXdI_94')" }}></div>
-                            </div>
+                            <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
                         </LandingCard>
 
                         {/* 2. Global Impact */}
@@ -93,10 +92,10 @@ export default function AboutPage() {
                         </LandingCard>
 
                         {/* 4. Origin Story */}
-                        <LandingCard className="col-span-1 md:col-span-2 bg-zinc-50 dark:bg-zinc-800/50 p-8 md:p-12">
-                            <div className="flex flex-col md:flex-row gap-8 items-start">
+                        <LandingCard className="col-span-1 md:col-span-2 row-span-2 p-8 bg-zinc-50 dark:bg-zinc-800/50">
+                            <div className="flex flex-col md:flex-row gap-8 items-center">
                                 <div className="flex-1">
-                                    <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">The Origin Story</h3>
+                                    <SectionTitle className="mb-8 font-bold">Origin Story</SectionTitle>
                                     <div className="space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
                                         <p>
                                             Tracker began in 2023 with a simple frustration: existing expense managers were either too complex, ugly, or riddled with ads.
@@ -145,27 +144,19 @@ export default function AboutPage() {
                                 {/* Team Members */}
                                 <div className="group relative bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-zinc-100 dark:border-zinc-800 transition-colors hover:border-primary/30">
                                     <div className="aspect-square overflow-hidden rounded-xl mb-4 bg-zinc-200">
-                                        <img alt="Sarah J." className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3cveiE1hze1YIXM1PViBJdY7ebGpCzzMvuQYfpSJoz-ycSUr4bAbkwNSsMKIGQ7UcfXNU882kVdpxtzD_hfalcGVC-ZmChE1ZBz0m27vV8UGdAT_anrAGFZxh4ssTqqcvkZJQtEuD9xeS-wH4XloM1HJESSt-0tdBwXUNAoW0TOueRe6E3hQiJcriVgZLk-MCVBquLg87SJg0v0VcEEZXX_5mH8GcC-s9rGRQOfc1E1RxZtaotgwL0dJ_aHtA6BG-VDJLTiEWK3g" />
+                                        <img alt="Ilham Ramadhan" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="/profile/ilham-ramadhan.jpg" />
                                     </div>
-                                    <h4 className="font-bold text-zinc-900 dark:text-white">Sarah Jenkins</h4>
-                                    <p className="text-xs font-medium text-primary mb-1">Co-Founder & CEO</p>
-                                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Visionary leader with a passion for minimalistic design.</p>
+                                    <h4 className="font-bold text-zinc-900 dark:text-white">Ilham Ramadhan</h4>
+                                    <p className="text-xs font-medium text-primary mb-1">Founder & CEO</p>
+                                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Founder Extended Synaptic (XYN) and Fullstack Engineer</p>
                                 </div>
                                 <div className="group relative bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-zinc-100 dark:border-zinc-800 transition-colors hover:border-primary/30">
                                     <div className="aspect-square overflow-hidden rounded-xl mb-4 bg-zinc-200">
-                                        <img alt="Michael C." className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_WPK2JBwQ6YjA3TkRY7sm-CXOyjr_orkWySeUwlRCfDPBRjjlMOfj6vzaoigsu38gqtSYJPjiUjyP19xSMfdXZ0laIhaEhVDGfe2VgMm7U9uk9opLIuaEdQxwhat9hIMtbttKU2mhFvCaZKUV9FG9p93fBUlQPQSJzfvrX_cvoqaSwbBxcgIqQLCGOHZhJNKUK-o5Qqrhfw6oej_K7ZRbwmmT1FzxVbfJW6zGftXqWvVpAMvCfDfMaNRhoUYKPSnK2e1RFfcRqWs" />
+                                        <img alt="Meilinda Stephani R." className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="/profile/meilinda-stephani-r.jpg" />
                                     </div>
-                                    <h4 className="font-bold text-zinc-900 dark:text-white">Michael Chen</h4>
-                                    <p className="text-xs font-medium text-primary mb-1">CTO</p>
-                                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Full-stack wizard ensuring 99.99% uptime and security.</p>
-                                </div>
-                                <div className="group relative bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-zinc-100 dark:border-zinc-800 transition-colors hover:border-primary/30">
-                                    <div className="aspect-square overflow-hidden rounded-xl mb-4 bg-zinc-200">
-                                        <img alt="Jessica L." className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgqaWjnE7g3qHeQyGYDPiTOFvAHQgFxyT_5384SS7lJFKn8Mn79SEV5wbdxlR6-21ZVFhxRxnfffb8_wpYIkMBAtlxf0-oxMnn-IhDqUAzB3tXXmfPB6cBlknfWro7OTT3g8bZrYZIdqqJn1m7Hv45wnZ2UyShn0xtpT6tMtphbqgkLvkeXLfkEMs_fjUfMx86GNAKMDuiXsBNaSTzzB7IRkVHxOzyIBk3e1jJAfjKEyzG5ci_MJM_NB3xfOmSPEgldZYbZrNWPqo" />
-                                    </div>
-                                    <h4 className="font-bold text-zinc-900 dark:text-white">Jessica Lee</h4>
-                                    <p className="text-xs font-medium text-primary mb-1">Head of Product</p>
-                                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Turning complex user needs into simple features.</p>
+                                    <h4 className="font-bold text-zinc-900 dark:text-white">Meilinda Stephani R.</h4>
+                                    <p className="text-xs font-medium text-primary mb-1">Business System Analyst</p>
+                                    <p className="text-xs text-zinc-500 dark:text-zinc-400">Business System Analyst at Extended Synaptic (XYN)</p>
                                 </div>
                                 <div className="group relative bg-white dark:bg-zinc-900 rounded-2xl p-4 border-2 border-dashed border-zinc-200 dark:border-zinc-700 flex flex-col justify-center items-center text-center hover:border-primary/50 hover:bg-primary/5 transition-all cursor-pointer">
                                     <div className="size-16 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">

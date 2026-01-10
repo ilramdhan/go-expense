@@ -49,21 +49,33 @@ export function AddCategoryModal() {
                                 <div className="bg-white dark:bg-zinc-900 px-4 py-5 sm:p-6">
                                     <div className="space-y-4">
                                         <div className="space-y-3">
-                                            <Label>Category Name</Label>
+                                            <Label>
+                                                <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                    Category Name
+                                                </span>
+                                            </Label>
                                             <Input
                                                 type="text"
                                                 placeholder="e.g. Subscriptions"
                                             />
                                         </div>
                                         <div className="space-y-3">
-                                            <Label>Type</Label>
+                                            <Label>
+                                                <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                    Type
+                                                </span>
+                                            </Label>
                                             <Select>
                                                 <option>Expense</option>
                                                 <option>Income</option>
                                             </Select>
                                         </div>
                                         <div className="space-y-3">
-                                            <Label>Color</Label>
+                                            <Label>
+                                                <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                    Color
+                                                </span>
+                                            </Label>
                                             <div className="flex gap-2">
                                                 <button className="size-8 rounded-full bg-emerald-500 ring-offset-2 focus:ring-2 focus:ring-emerald-500"></button>
                                                 <button className="size-8 rounded-full bg-primary ring-offset-2 focus:ring-2 focus:ring-primary"></button>

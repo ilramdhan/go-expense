@@ -104,8 +104,8 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                 <button
                                     onClick={() => handleTypeChange("EXPENSE")}
                                     className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${type === "EXPENSE"
-                                            ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
-                                            : "text-zinc-500 dark:text-zinc-400"
+                                        ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
+                                        : "text-zinc-500 dark:text-zinc-400"
                                         }`}
                                 >
                                     Expense
@@ -113,8 +113,8 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                 <button
                                     onClick={() => handleTypeChange("INCOME")}
                                     className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${type === "INCOME"
-                                            ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
-                                            : "text-zinc-500 dark:text-zinc-400"
+                                        ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-zinc-100 shadow-sm"
+                                        : "text-zinc-500 dark:text-zinc-400"
                                         }`}
                                 >
                                     Income
@@ -122,7 +122,11 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                             </div>
                             <div className="space-y-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="edit-description">Description</Label>
+                                    <Label htmlFor="edit-description">
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Description
+                                        </span>
+                                    </Label>
                                     <Input
                                         id="edit-description"
                                         placeholder="e.g. Grocery Shopping"
@@ -132,7 +136,11 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                 </div>
                                 <div className="flex gap-4">
                                     <div className="flex-1 space-y-2">
-                                        <Label htmlFor="edit-amount">Amount</Label>
+                                        <Label htmlFor="edit-amount">
+                                            <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                Amount
+                                            </span>
+                                        </Label>
                                         <Input
                                             id="edit-amount"
                                             type="number"
@@ -143,7 +151,11 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                         />
                                     </div>
                                     <div className="flex-1 space-y-2">
-                                        <Label htmlFor="edit-wallet">Wallet</Label>
+                                        <Label htmlFor="edit-wallet">
+                                            <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                                Wallet
+                                            </span>
+                                        </Label>
                                         <Select
                                             id="edit-wallet"
                                             value={walletId}
@@ -157,7 +169,11 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                     </div>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="edit-category">Category</Label>
+                                    <Label htmlFor="edit-category">
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Category
+                                        </span>
+                                    </Label>
                                     <Select
                                         id="edit-category"
                                         value={categoryId}
@@ -169,7 +185,11 @@ export function EditTransactionModal({ isOpen, transaction, onClose }: EditTrans
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="edit-date">Date</Label>
+                                    <Label htmlFor="edit-date">
+                                        <span className="text-[#0d141b] dark:text-[#e2e8f0] text-sm font-medium leading-normal">
+                                            Date
+                                        </span>
+                                    </Label>
                                     <Input
                                         type="date"
                                         id="edit-date"
