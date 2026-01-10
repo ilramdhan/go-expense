@@ -1,31 +1,17 @@
 import Link from "next/link";
+import { LandingNavbar } from "@/components/landing/navbar";
+import { LandingFooter } from "@/components/landing/footer";
+import { LandingButton } from "@/components/landing/button";
+import { LandingCard } from "@/components/landing/card";
 
 export default function PricingPage() {
     return (
         <div className="bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white overflow-x-hidden min-h-screen flex flex-col font-display">
-            <header className="sticky top-0 z-50 w-full border-b border-zinc-200/50 bg-white/80 backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-950/80">
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
-                    <div className="flex items-center gap-2">
-                        <div className="flex size-8 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
-                            <span className="material-symbols-outlined text-xl">pie_chart</span>
-                        </div>
-                        <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">Tracker</span>
-                    </div>
-                    <nav className="hidden md:flex items-center gap-8">
-                        <Link href="/" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Home</Link>
-                        <Link href="/features" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Features</Link>
-                        <Link href="/pricing" className="text-sm font-medium text-zinc-900 dark:text-white transition-colors">Pricing</Link>
-                        <Link href="/about" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">About</Link>
-                        <Link href="/careers" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Careers</Link>
-                    </nav>
-                    <div className="flex items-center gap-4">
-                        <Link href="/login" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Sign In</Link>
-                        <Link href="/register" className="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-bold transition-colors shadow-sm shadow-primary/20">
-                            Get Started
-                        </Link>
-                    </div>
-                </div>
-            </header>
+            <LandingNavbar>
+                <LandingButton href="/login" variant="ghost">Sign In</LandingButton>
+                <LandingButton href="/register" variant="primary">Get Started</LandingButton>
+            </LandingNavbar>
+
             <main className="flex-1 py-16 px-6 lg:px-8">
                 <div className="mx-auto max-w-7xl">
                     <div className="mb-16 text-center max-w-2xl mx-auto">
@@ -42,7 +28,7 @@ export default function PricingPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
                         {/* Starter Plan */}
-                        <div className="bento-card group relative overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 flex flex-col shadow-sm h-full">
+                        <LandingCard className="flex flex-col h-full p-8">
                             <div className="mb-6 flex items-center justify-between">
                                 <div className="flex size-10 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                                     <span className="material-symbols-outlined">savings</span>
@@ -76,10 +62,10 @@ export default function PricingPage() {
                             <button className="w-full py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
                                 Get Started
                             </button>
-                        </div>
+                        </LandingCard>
 
                         {/* Pro Plan */}
-                        <div className="bento-card group relative overflow-hidden rounded-3xl bg-zinc-900 text-white border border-zinc-800 p-8 flex flex-col shadow-xl ring-4 ring-zinc-900/5 dark:ring-white/10 md:-mt-4 md:mb-4 h-auto md:h-[105%] z-10">
+                        <LandingCard className="bg-zinc-900 text-white border-zinc-800 p-8 flex flex-col shadow-xl ring-4 ring-zinc-900/5 dark:ring-white/10 md:-mt-4 md:mb-4 h-auto md:h-[105%] z-10">
                             <div className="absolute top-0 right-0 p-4">
                                 <span className="bg-primary/20 text-primary border border-primary/20 text-xs font-bold px-3 py-1 rounded-full">Popular</span>
                             </div>
@@ -123,10 +109,10 @@ export default function PricingPage() {
                             <button className="w-full py-3 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold transition-colors shadow-lg shadow-primary/20">
                                 Start Free Trial
                             </button>
-                        </div>
+                        </LandingCard>
 
                         {/* Ultimate Plan */}
-                        <div className="bento-card group relative overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 flex flex-col shadow-sm h-full">
+                        <LandingCard className="flex flex-col h-full p-8">
                             <div className="mb-6 flex items-center justify-between">
                                 <div className="flex size-10 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
                                     <span className="material-symbols-outlined">domain</span>
@@ -160,10 +146,10 @@ export default function PricingPage() {
                             <button className="w-full py-3 rounded-xl border border-zinc-200 dark:border-zinc-700 font-bold text-zinc-900 dark:text-white hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors">
                                 Contact Sales
                             </button>
-                        </div>
+                        </LandingCard>
 
                         {/* Security Feature */}
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 p-8 col-span-1 md:col-span-2 shadow-sm flex flex-col md:flex-row items-center gap-6">
+                        <LandingCard className="col-span-1 md:col-span-2 p-8 flex flex-col md:flex-row items-center gap-6">
                             <div className="flex-1">
                                 <div className="flex items-center gap-3 mb-3">
                                     <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg text-emerald-600 dark:text-emerald-400">
@@ -182,17 +168,17 @@ export default function PricingPage() {
                                 <div className="absolute inset-0 bg-emerald-500/10 blur-xl rounded-full"></div>
                                 <span className="material-symbols-outlined text-6xl text-emerald-500 relative z-10">verified_user</span>
                             </div>
-                        </div>
+                        </LandingCard>
 
                         {/* Student Discount */}
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-primary text-white border border-primary/50 p-8 col-span-1 shadow-sm flex flex-col justify-center text-center">
+                        <LandingCard className="bg-primary text-white border-primary/50 p-8 col-span-1 flex flex-col justify-center text-center">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
                             <h3 className="text-xl font-bold mb-2 relative z-10">Student?</h3>
                             <p className="text-primary-100 text-sm mb-4 relative z-10">Get 50% off the Pro plan with a valid student email.</p>
                             <button className="bg-white text-primary hover:bg-zinc-50 rounded-lg py-2 px-4 text-sm font-bold shadow-sm relative z-10">
                                 Apply Discount
                             </button>
-                        </div>
+                        </LandingCard>
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex flex-col items-center">
@@ -206,23 +192,7 @@ export default function PricingPage() {
                     </div>
                 </div>
             </main>
-            <footer className="border-t border-zinc-200 bg-white dark:bg-zinc-950 dark:border-zinc-800">
-                <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex items-center gap-2">
-                        <div className="flex size-6 items-center justify-center rounded bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                            <span className="material-symbols-outlined text-xs">pie_chart</span>
-                        </div>
-                        <span className="text-sm font-semibold text-zinc-900 dark:text-white">Tracker Inc.</span>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-8">
-                        <Link href="/privacy" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Privacy Policy</Link>
-                        <Link href="/terms" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Terms of Service</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Twitter</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Support</Link>
-                    </div>
-                    <p className="text-sm text-zinc-400">© 2024 Tracker Inc.</p>
-                </div>
-            </footer>
+            <LandingFooter />
         </div>
     );
 }

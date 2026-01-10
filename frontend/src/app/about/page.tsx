@@ -1,35 +1,23 @@
 import Link from "next/link";
+import { LandingNavbar } from "@/components/landing/navbar";
+import { LandingFooter } from "@/components/landing/footer";
+import { LandingButton } from "@/components/landing/button";
+import { LandingCard } from "@/components/landing/card";
+import { SectionTitle } from "@/components/landing/typography";
 
 export default function AboutPage() {
     return (
         <div className="bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white overflow-x-hidden min-h-screen flex flex-col font-display">
-            <header className="sticky top-0 z-50 w-full border-b border-zinc-200/50 bg-white/80 backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-950/80">
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
-                    <div className="flex items-center gap-2">
-                        <div className="flex size-8 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
-                            <span className="material-symbols-outlined text-xl">pie_chart</span>
-                        </div>
-                        <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">Tracker</span>
-                    </div>
-                    <nav className="hidden md:flex items-center gap-8">
-                        <Link href="/" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Home</Link>
-                        <Link href="/features" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Features</Link>
-                        <Link href="/pricing" className="text-sm font-medium text-zinc-600 dark:text-zinc-400 transition-colors">Pricing</Link>
-                        <Link href="/about" className="text-sm font-medium text-zinc-900 dark:text-white transition-colors">About</Link>
-                        <Link href="/careers" className="text-sm font-medium text-zinc-600 dark:text-zinc-400 transition-colors">Careers</Link>
-                    </nav>
-                    <div className="flex items-center gap-4">
-                        <Link href="/login" className="text-sm font-medium text-zinc-600 dark:text-zinc-400">Sign In</Link>
-                        <Link href="/careers" className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-zinc-100 rounded-lg px-6 py-3 text-sm font-bold transition-colors shadow-lg shadow-zinc-900/10">
-                            Join the Team
-                        </Link>
-                    </div>
-                </div>
-            </header>
+            <LandingNavbar>
+                <LandingButton href="/login" variant="ghost">Sign In</LandingButton>
+                <LandingButton href="/register" variant="primary">Get Started</LandingButton>
+            </LandingNavbar>
+
             <main className="flex-1 py-12 px-6 lg:px-8">
                 <div className="mx-auto max-w-7xl">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
-                        <div className="bento-card group relative overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 md:p-12 col-span-1 md:col-span-2 lg:col-span-2 shadow-sm min-h-[360px] flex flex-col justify-center">
+                        {/* 1. Mission */}
+                        <LandingCard className="col-span-1 md:col-span-2 lg:col-span-2 min-h-[360px] flex flex-col justify-center p-8 md:p-12">
                             <div className="relative z-10 flex flex-col items-start gap-6">
                                 <div className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                                     <span className="material-symbols-outlined mr-1 text-[16px] text-primary">flag</span>
@@ -46,9 +34,10 @@ export default function AboutPage() {
                                 <div className="absolute inset-0 bg-gradient-to-l from-transparent via-white to-white dark:via-zinc-900 dark:to-zinc-900 z-10"></div>
                                 <div className="h-full w-full bg-cover bg-center" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcPPpZTytga02-IcuC6vmeOoKiFUMCRjFgV04x_-pRoB3yeUJtkONLTu3hN-8JlgUT6KoZUs_0V2Fz-QTLFEnrxM9aD5ub4B8eHH5g4Nts05FEOBQnL7WMQ2qtHkYuFNdfqXwvXfiIQ3JVQOHSAB5PM3MtJTrbXNjRicAmlfpxTNSuvB_xjKY_h13wWFkrnkL2fmhXzbG5oIw9UbZOEm7ha69i4M2ZK2nS-_ugs3zm3fSpLNScaEspMhUGaAMRmr_kwzlcJXdI_94')" }}></div>
                             </div>
-                        </div>
+                        </LandingCard>
 
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-zinc-950 text-white border border-zinc-800 p-8 col-span-1 shadow-sm flex flex-col justify-between min-h-[300px]">
+                        {/* 2. Global Impact */}
+                        <LandingCard className="col-span-1 min-h-[300px] bg-zinc-950 text-white border-zinc-800 p-8 flex flex-col justify-between">
                             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full blur-[80px] -mr-16 -mt-16 pointer-events-none"></div>
                             <div>
                                 <div className="size-10 rounded-full bg-zinc-800 flex items-center justify-center mb-6">
@@ -67,10 +56,11 @@ export default function AboutPage() {
                                     <div className="bg-primary h-full w-3/4 rounded-full"></div>
                                 </div>
                             </div>
-                        </div>
+                        </LandingCard>
 
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 col-span-1 row-span-2 shadow-sm">
-                            <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-8">Our Values</h3>
+                        {/* 3. Our Values */}
+                        <LandingCard className="col-span-1 row-span-2 p-8">
+                            <SectionTitle className="mb-8 font-bold">Our Values</SectionTitle>
                             <div className="flex flex-col gap-8">
                                 <div className="flex gap-4 group">
                                     <div className="size-10 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -100,9 +90,10 @@ export default function AboutPage() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </LandingCard>
 
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 p-8 md:p-12 col-span-1 md:col-span-2 shadow-sm">
+                        {/* 4. Origin Story */}
+                        <LandingCard className="col-span-1 md:col-span-2 bg-zinc-50 dark:bg-zinc-800/50 p-8 md:p-12">
                             <div className="flex flex-col md:flex-row gap-8 items-start">
                                 <div className="flex-1">
                                     <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">The Origin Story</h3>
@@ -121,6 +112,7 @@ export default function AboutPage() {
                                     </div>
                                 </div>
                                 <div className="hidden md:flex flex-col gap-3 w-48 opacity-75 grayscale hover:grayscale-0 transition-all duration-500">
+                                    {/* Abstract cards */}
                                     <div className="bg-white dark:bg-zinc-900 p-3 rounded-xl border border-zinc-200 dark:border-zinc-700 shadow-sm rotate-3">
                                         <div className="h-2 w-12 bg-zinc-200 dark:bg-zinc-700 rounded mb-2"></div>
                                         <div className="h-2 w-24 bg-zinc-100 dark:bg-zinc-800 rounded"></div>
@@ -135,12 +127,13 @@ export default function AboutPage() {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </LandingCard>
 
-                        <div className="bento-card relative overflow-hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-8 md:p-12 col-span-1 md:col-span-2 lg:col-span-3 shadow-sm">
+                        {/* 5. Team */}
+                        <LandingCard className="col-span-1 md:col-span-2 lg:col-span-3 p-8 md:p-12">
                             <div className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
                                 <div>
-                                    <h2 className="text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">Meet the Builders</h2>
+                                    <SectionTitle>Meet the Builders</SectionTitle>
                                     <p className="text-zinc-500 dark:text-zinc-400 mt-2">The diverse team behind the pixels.</p>
                                 </div>
                                 <Link href="#" className="group flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors">
@@ -149,6 +142,7 @@ export default function AboutPage() {
                                 </Link>
                             </div>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                                {/* Team Members */}
                                 <div className="group relative bg-zinc-50 dark:bg-zinc-800/50 rounded-2xl p-4 border border-zinc-100 dark:border-zinc-800 transition-colors hover:border-primary/30">
                                     <div className="aspect-square overflow-hidden rounded-xl mb-4 bg-zinc-200">
                                         <img alt="Sarah J." className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3cveiE1hze1YIXM1PViBJdY7ebGpCzzMvuQYfpSJoz-ycSUr4bAbkwNSsMKIGQ7UcfXNU882kVdpxtzD_hfalcGVC-ZmChE1ZBz0m27vV8UGdAT_anrAGFZxh4ssTqqcvkZJQtEuD9xeS-wH4XloM1HJESSt-0tdBwXUNAoW0TOueRe6E3hQiJcriVgZLk-MCVBquLg87SJg0v0VcEEZXX_5mH8GcC-s9rGRQOfc1E1RxZtaotgwL0dJ_aHtA6BG-VDJLTiEWK3g" />
@@ -182,27 +176,11 @@ export default function AboutPage() {
                                     <span className="mt-4 text-xs font-bold text-primary">View Openings</span>
                                 </div>
                             </div>
-                        </div>
+                        </LandingCard>
                     </div>
                 </div>
             </main>
-            <footer className="border-t border-zinc-200 bg-white dark:bg-zinc-950 dark:border-zinc-800">
-                <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex items-center gap-2">
-                        <div className="flex size-6 items-center justify-center rounded bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                            <span className="material-symbols-outlined text-xs">pie_chart</span>
-                        </div>
-                        <span className="text-sm font-semibold text-zinc-900 dark:text-white">Tracker Inc.</span>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-8">
-                        <Link href="/privacy" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Privacy Policy</Link>
-                        <Link href="/terms" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Terms of Service</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Twitter</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Support</Link>
-                    </div>
-                    <p className="text-sm text-zinc-400">© 2024 Tracker Inc.</p>
-                </div>
-            </footer>
+            <LandingFooter />
         </div>
     );
 }

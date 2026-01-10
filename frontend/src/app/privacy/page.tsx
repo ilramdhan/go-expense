@@ -1,33 +1,16 @@
 import Link from "next/link";
+import { LandingNavbar } from "@/components/landing/navbar";
+import { LandingFooter } from "@/components/landing/footer";
+import { LandingButton } from "@/components/landing/button";
 
 export default function PrivacyPolicyPage() {
     return (
         <div className="bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-white overflow-x-hidden min-h-screen flex flex-col font-display">
-            <header className="sticky top-0 z-50 w-full border-b border-zinc-200/50 bg-white/80 backdrop-blur-xl dark:border-zinc-800/50 dark:bg-zinc-950/80">
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
-                    <div className="flex items-center gap-2">
-                        <Link href="/" className="flex items-center gap-2 group">
-                            <div className="flex size-8 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition-transform group-hover:scale-95">
-                                <span className="material-symbols-outlined text-xl">pie_chart</span>
-                            </div>
-                            <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">Tracker</span>
-                        </Link>
-                    </div>
-                    <nav className="hidden md:flex items-center gap-8">
-                        <Link href="/" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Home</Link>
-                        <Link href="/features" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Features</Link>
-                        <Link href="/pricing" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Pricing</Link>
-                        <Link href="/about" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">About</Link>
-                        <Link href="/careers" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition-colors">Careers</Link>
-                    </nav>
-                    <div className="flex items-center gap-4">
-                        <Link href="/login" className="text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">Sign In</Link>
-                        <Link href="/register" className="bg-primary text-white hover:bg-primary/90 rounded-lg px-4 py-2 text-sm font-bold transition-colors shadow-sm shadow-primary/20">
-                            Get Started
-                        </Link>
-                    </div>
-                </div>
-            </header>
+            <LandingNavbar>
+                <LandingButton href="/login" variant="ghost">Sign In</LandingButton>
+                <LandingButton href="/register" variant="primary">Get Started</LandingButton>
+            </LandingNavbar>
+
             <main className="flex-1 py-12 px-6 lg:px-8">
                 <div className="mx-auto max-w-4xl">
                     <div className="mb-12 border-b border-zinc-200 dark:border-zinc-800 pb-10">
@@ -107,23 +90,7 @@ export default function PrivacyPolicyPage() {
                     </div>
                 </div>
             </main>
-            <footer className="border-t border-zinc-200 bg-white dark:bg-zinc-950 dark:border-zinc-800">
-                <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex items-center gap-2">
-                        <div className="flex size-6 items-center justify-center rounded bg-zinc-200 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
-                            <span className="material-symbols-outlined text-xs">pie_chart</span>
-                        </div>
-                        <span className="text-sm font-semibold text-zinc-900 dark:text-white">Tracker Inc.</span>
-                    </div>
-                    <div className="flex flex-wrap justify-center gap-8">
-                        <Link href="/privacy" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Privacy Policy</Link>
-                        <Link href="/terms" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Terms of Service</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Twitter</Link>
-                        <Link href="#" className="text-sm text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Support</Link>
-                    </div>
-                    <p className="text-sm text-zinc-400">© 2024 Tracker Inc.</p>
-                </div>
-            </footer>
+            <LandingFooter />
         </div>
     );
 }
