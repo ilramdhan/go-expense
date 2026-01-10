@@ -3,32 +3,40 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { setAccessToken } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 
 function AuthCallbackContent() {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const { refreshUser } = useAuth();
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const accessToken = searchParams.get("access_token");
-        const errorParam = searchParams.get("error");
+        const handleAuth = async () => {
+            const accessToken = searchParams.get("access_token");
+            const errorParam = searchParams.get("error");
 
-        if (errorParam) {
-            setError(errorParam);
-            return;
-        }
+            if (errorParam) {
+                setError(errorParam);
+                return;
+            }
 
-        if (accessToken) {
-            // Store the token
-            setAccessToken(accessToken);
-            // Set session cookie for middleware
-            document.cookie = 'has_session=true; path=/; max-age=604800';
-            // Redirect to dashboard
-            router.replace("/dashboard");
-        } else {
-            setError("No access token received");
-        }
-    }, [searchParams, router]);
+            if (accessToken) {
+                // Store the token
+                setAccessToken(accessToken);
+                // Set session cookie for middleware
+                document.cookie = 'has_session=true; path=/; max-age=604800';
+                // Refresh auth state before navigating
+                await refreshUser();
+                // Redirect to dashboard
+                router.replace("/dashboard");
+            } else {
+                setError("No access token received");
+            }
+        };
+
+        handleAuth();
+    }, [searchParams, router, refreshUser]);
 
     if (error) {
         return (

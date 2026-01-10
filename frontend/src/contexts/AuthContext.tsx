@@ -8,6 +8,7 @@ import {
     logout as apiLogout,
     getAccessToken,
     clearAccessToken,
+    initializeCategories
 } from '@/lib/api';
 
 interface AuthContextType {
@@ -40,6 +41,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(userData);
             // Set session cookie for middleware
             document.cookie = 'has_session=true; path=/; max-age=604800'; // 7 days
+
+            // Initialize categories for new users
+            try {
+                await initializeCategories();
+            } catch {
+                // Ignore - categories might already exist
+            }
         } catch (error) {
             console.error('Failed to fetch user:', error);
             clearAccessToken();
@@ -61,8 +69,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             // Ignore errors
         }
         setUser(null);
+        clearAccessToken();
         document.cookie = 'has_session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-        router.push('/login');
+        // Use hard redirect to fully clear any cached state
+        window.location.href = '/';
     };
 
     return (

@@ -15,7 +15,7 @@ export default function TransactionsPage() {
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [editTransaction, setEditTransaction] = useState<Transaction | null>(null);
     const [deleteId, setDeleteId] = useState<string | null>(null);
-    const [filter, setFilter] = useState<TransactionFilter>({ page: 1, limit: 20 });
+    const [filter, setFilter] = useState<TransactionFilter>({ page: 1, limit: 10 });
     const [totalPages, setTotalPages] = useState(1);
     const { showToast } = useToast();
     const showToastRef = useRef(showToast);

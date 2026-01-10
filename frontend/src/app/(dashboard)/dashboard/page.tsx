@@ -46,12 +46,12 @@ export default function DashboardPage() {
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
-    const fetchData = async () => {
+    const fetchData = async (spendingPeriod: string = 'current_month') => {
         try {
             const [kpiStats, recentTx, dashboardSummary] = await Promise.all([
                 getKPIStats(),
-                getRecentTransactions(10),
-                getDashboardSummary('current_month'),
+                getRecentTransactions(5), // Show only 5 recent transactions
+                getDashboardSummary(spendingPeriod),
             ]);
 
             // Transform KPI stats
@@ -90,6 +90,16 @@ export default function DashboardPage() {
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleSpendingPeriodChange = (period: 'week' | 'month' | 'year') => {
+        const periodMap = {
+            week: 'current_week',
+            month: 'current_month',
+            year: 'current_year'
+        };
+        // Fetch new data for the selected period
+        getDashboardSummary(periodMap[period]).then(setSummary).catch(console.error);
     };
 
     useEffect(() => {
@@ -150,7 +160,7 @@ export default function DashboardPage() {
             {/* Bento Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-6">
                 <StatsCards stats={stats} />
-                <SpendingChart data={summary?.spending_trend || []} />
+                <SpendingChart data={summary?.spending_trend || []} onPeriodChange={handleSpendingPeriodChange} />
                 <ExpensesBreakdown data={summary?.expense_breakdown || []} />
                 <RecentTransactions transactions={transactions} />
             </div>

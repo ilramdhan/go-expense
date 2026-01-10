@@ -4,9 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { login, getGoogleOAuthUrl, getGitHubOAuthUrl } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function LoginPage() {
     const router = useRouter();
+    const { refreshUser } = useAuth();
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -22,6 +24,8 @@ export default function LoginPage() {
             await login({ email, password });
             // Set session cookie for middleware
             document.cookie = 'has_session=true; path=/; max-age=604800';
+            // Refresh auth state before navigating
+            await refreshUser();
             router.push("/dashboard");
         } catch (err: unknown) {
             if (err && typeof err === 'object' && 'response' in err) {
@@ -49,7 +53,7 @@ export default function LoginPage() {
             <div className="w-full max-w-[480px] bg-white dark:bg-[#1a2632] rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#e7edf3] dark:border-[#2a3b4d] overflow-hidden">
                 {/* Header / Logo Area */}
                 <div className="px-8 pt-8 pb-2 flex justify-center">
-                    <div className="flex items-center gap-2 text-[#0d141b] dark:text-white">
+                    <Link href="/" className="flex items-center gap-2 text-[#0d141b] dark:text-white hover:opacity-80 transition-opacity">
                         <div className="flex items-center gap-2">
                             <div className="flex size-6 items-center justify-center rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
                                 <span className="material-symbols-outlined text-xl">pie_chart</span>
@@ -58,7 +62,7 @@ export default function LoginPage() {
                                 Tracker
                             </span>
                         </div>
-                    </div>
+                    </Link>
                 </div>
                 {/* Page Heading */}
                 <div className="px-8 pb-4 text-center">

@@ -10,8 +10,31 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Dashboard Overview - Bento Theme",
-  description: "Expense Tracker Dashboard",
+  title: {
+    default: "Expense Tracker - Smart Money Management",
+    template: "%s | Expense Tracker",
+  },
+  description: "Track your expenses, manage budgets, and take control of your finances with our modern expense tracking app. Simple, intuitive, and powerful financial management for everyone.",
+  keywords: ["expense tracker", "budget management", "personal finance", "money management", "financial planning", "budget tracker"],
+  authors: [{ name: "Expense Tracker Team" }],
+  creator: "Expense Tracker",
+  metadataBase: new URL("http://localhost:3000"),
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Expense Tracker",
+    title: "Expense Tracker - Smart Money Management",
+    description: "Track your expenses, manage budgets, and take control of your finances.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Expense Tracker - Smart Money Management",
+    description: "Track your expenses, manage budgets, and take control of your finances.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

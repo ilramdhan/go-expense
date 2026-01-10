@@ -25,7 +25,7 @@ export function StatsCards({ stats }: { stats: KPIStat[] }) {
                                 {stat.trend === "up" ? "trending_up" : "trending_down"}
                             </span>
                             {stat.changeType === "increase" ? "+" : "-"}
-                            {stat.change}%
+                            {stat.change.toFixed(2)}%
                             {stat.period && <span className="ml-1 hidden sm:inline">{stat.period}</span>}
                         </span>
                     </div>

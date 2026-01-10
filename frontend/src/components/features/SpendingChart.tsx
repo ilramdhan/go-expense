@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Select } from "@/components/ui/Select";
 
 interface SpendingPoint {
@@ -9,9 +10,17 @@ interface SpendingPoint {
 
 interface SpendingChartProps {
     data?: SpendingPoint[];
+    onPeriodChange?: (period: 'week' | 'month' | 'year') => void;
 }
 
-export function SpendingChart({ data = [] }: SpendingChartProps) {
+export function SpendingChart({ data = [], onPeriodChange }: SpendingChartProps) {
+    const [period, setPeriod] = useState<'week' | 'month' | 'year'>('month');
+
+    const handlePeriodChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const newPeriod = e.target.value as 'week' | 'month' | 'year';
+        setPeriod(newPeriod);
+        onPeriodChange?.(newPeriod);
+    };
     // Generate path from data points
     const generatePath = () => {
         if (data.length === 0) {
@@ -91,7 +100,7 @@ export function SpendingChart({ data = [] }: SpendingChartProps) {
                     <p className="text-sm text-zinc-500 dark:text-zinc-400">Daily spending over time</p>
                 </div>
                 <div className="w-32">
-                    <Select defaultValue="month">
+                    <Select value={period} onChange={handlePeriodChange}>
                         <option value="week">This Week</option>
                         <option value="month">This Month</option>
                         <option value="year">This Year</option>
